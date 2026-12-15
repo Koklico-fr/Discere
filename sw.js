@@ -3,7 +3,7 @@
    - Bibliothèques et polices (jsDelivr, Google Fonts) : copie locale d'abord, mise à jour en arrière-plan.
    - Les appels IA, la synchronisation et tout le reste ne passent jamais par le cache. */
 /* À chaque publication : change ce numéro (v7 → v8…), c’est lui qui déclenche la bannière de mise à jour. */
-const V = 'discere-v7';
+const V = 'discere-v8';
 const CDN = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 /* Fichiers essentiels : chacun est mis en cache séparément, un fichier absent n'empêche plus l'installation. */
 const CORE = ['./', './revise.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.ico', './favicon-32.png', './favicon-48.png'];

@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CgkL4h+DFzzd2CT30ANncValMe2hr4930pnuhaT4D2E=' 'sha256-EguXOc8gvm1nigRRazGsdomWh+1nAgD5153oThx33K0=' https://cdn.jsdelivr.net; style-src-elem 'sha256-NIXCugIql9EHiW3LgiA6y2nOHFPd6RtR0UfY4oSjcFE=' https://fonts.googleapis.com https://cdn.jsdelivr.net; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data: blob:; manifest-src 'self'; connect-src blob: https://raw.githubusercontent.com https://generativelanguage.googleapis.com https://api.groq.com https://0.peerjs.com wss://0.peerjs.com https://cdn.jsdelivr.net; worker-src 'self' https://cdn.jsdelivr.net; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SoBOAL0DW9hDSdLqI4Y/KEtMeRxXoBYckH6QKjMQWkA=' 'sha256-EguXOc8gvm1nigRRazGsdomWh+1nAgD5153oThx33K0=' https://cdn.jsdelivr.net; style-src-elem 'sha256-PiTJt5D4z8i6E+H//T2yUBICe6vkCJc9rVwC1yA5UNA=' https://fonts.googleapis.com https://cdn.jsdelivr.net; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data: blob:; manifest-src 'self'; connect-src blob: https://raw.githubusercontent.com https://generativelanguage.googleapis.com https://api.groq.com https://0.peerjs.com wss://0.peerjs.com https://cdn.jsdelivr.net; worker-src 'self' https://cdn.jsdelivr.net; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffd21f">
@@ -648,6 +648,25 @@ body:not(.focus) nav button.on span::before{content:"";position:absolute;z-index
 .setmenu>summary .i:last-child{transition:transform .2s}
 .setmenu[open]>summary .i:last-child{transform:rotate(180deg)}
 .setmenu[open]>summary{border-bottom:var(--bw) solid var(--bd);margin-bottom:var(--gap)}
+
+/* ================= Visite guidée (premier lancement) ================= */
+.tour{text-align:center}
+.tour .tp{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-4px 0 4px}
+.tour .tart{display:grid;place-items:center;min-height:5.4rem;margin:2px 0 10px}
+.tour .tart .mas{height:96px}
+.tour .tico{width:4.6rem;height:4.6rem;border:var(--bw) solid var(--bd);border-radius:50%;background:var(--hi);color:var(--on-hi);display:grid;place-items:center;font-size:2.1rem;box-shadow:var(--sh2)}
+.tour h2{font-size:1.4rem;margin:0 0 8px;letter-spacing:-.02em}
+.tour h2:focus{outline:none}
+.tour .tl{list-style:none;margin:14px 0 0;padding:0;text-align:left;display:grid;gap:9px}
+.tour .tl li{display:flex;gap:10px;align-items:flex-start}
+.tour .tl svg.i{margin-top:.22em;color:var(--ac)}
+.tour .tn{display:inline-flex;gap:.4em;align-items:center;margin:14px 0 0;padding:2px 11px;border:2px solid var(--bd);border-radius:999px;background:var(--card);font-weight:700;font-size:.8rem}
+.tour .tdots{display:flex;gap:7px;justify-content:center;margin:16px 0 0}
+.tour .tdots i{display:block;width:9px;height:9px;border-radius:99px;border:2px solid var(--bd)}
+.tour .tdots i.on{width:24px;background:var(--hi)}
+.tour .actions{justify-content:space-between;align-items:center}
+.tour .actions.end{justify-content:center}
+@media(prefers-reduced-motion:no-preference){.tour .tdots i{transition:width .2s}}
 </style>
 </head>
 <body>
@@ -2861,7 +2880,8 @@ const C=[
 ['house','Premiers pas','Découvrir DISCERE',[
 ['Comment fonctionne DISCERE ?','Tu ajoutes tes cours, tu en tires des cartes question / réponse, puis tu les révises au bon moment grâce à la répétition espacée. Des quiz, un planning et des statistiques complètent le tout.','présentation appli'],
 ['Comment commencer ?','1. Ajoute un cours (texte ou fichier) dans « Cours ». 2. Crée un paquet dans « Réviser ». 3. Ajoute quelques cartes. 4. Lance ta première révision.','débuter démarrer',COURS],
-['Comment naviguer dans l’application ?','Accueil, Cours, Réviser, Planning et Profil sont dans le menu (en bas sur téléphone, sur le côté sur PC). Rechercher, Focus, Statistiques et l’Aide sont en haut sur téléphone, en bas du menu sur PC.','menu onglets',go_('home','Aller à l’accueil')]]],
+['Comment naviguer dans l’application ?','Accueil, Cours, Réviser, Planning et Profil sont dans le menu (en bas sur téléphone, sur le côté sur PC). Rechercher, Focus, Statistiques et l’Aide sont en haut sur téléphone, en bas du menu sur PC.','menu onglets',go_('home','Aller à l’accueil')],
+['Comment revoir la visite guidée ?','Touche « Revoir la visite guidée » en haut de cette page : en quelques écrans, elle reprend les fonctions essentielles de DISCERE.','tutoriel présentation découverte démarrage']]],
 ['book-open','Cours et fiches','Ajouter, organiser et relire',[
 ['Comment créer un cours ?','Dans « Cours », remplis « Ajouter un cours » : un titre et le texte. Tu peux aussi importer un fichier PDF, TXT ou Markdown.','nouveau importer pdf',COURS],
 ['Comment modifier ou supprimer un cours ?','Ouvre le cours, puis choisis « Modifier » ou « Supprimer le cours ».','éditer effacer',COURS],
@@ -2937,7 +2957,7 @@ addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;c
   draw();
   const t=h==='jump'?$(`#faqres [data-q="${k}"] summary`):h==='clear'?$('#faqq'):$('#faqres button');
   t&&t.focus({preventScroll:true});if(h!=='clear')$('#faqres').scrollIntoView({block:'start'})});
-return()=>`<h1>Centre d’aide</h1><p class="mut">Retrouve rapidement les réponses à tes questions et découvre comment tirer le meilleur de DISCERE.</p><div class="search">${ic('search')}<input id="faqq" type="search" placeholder="Chercher dans l’aide…" aria-label="Chercher dans le centre d’aide" autocomplete="off" value="${esc(S_.q)}"></div><p><button type="button" class="b g sm" id="faqx" data-h="clear" ${S_.q?'':'hidden'}>${ic('x')}<span>Effacer la recherche</span></button></p><div id="faqres">${body()}</div>`;
+return()=>`<h1>Centre d’aide</h1><p class="mut">Retrouve rapidement les réponses à tes questions et découvre comment tirer le meilleur de DISCERE.</p><p><button type="button" class="b sm" data-tour="open">${ic('play')}<span>Revoir la visite guidée</span></button></p><div class="search">${ic('search')}<input id="faqq" type="search" placeholder="Chercher dans l’aide…" aria-label="Chercher dans le centre d’aide" autocomplete="off" value="${esc(S_.q)}"></div><p><button type="button" class="b g sm" id="faqx" data-h="clear" ${S_.q?'':'hidden'}>${ic('x')}<span>Effacer la recherche</span></button></p><div id="faqres">${body()}</div>`;
 })();
 
 
@@ -3533,6 +3553,67 @@ if(KMIGRATED)toast('Sécurité : ta clé API a été séparée de tes données. 
 if(BROKEN)toast('Les données enregistrées étaient illisibles. Une copie a été mise de côté, rien n’a été effacé.',true,'ko');
 /* Bibliothèque d’icônes en ligne ; en cas d’échec, les icônes de secours restent affichées */
 loadJS('https://cdn.jsdelivr.net/npm/lucide@0.544.0/dist/umd/lucide.min.js','sha384-hK2uiaqTSh/v1VqRxmuMQL4xmt5n0DdyBCOItx2fAs7Wv+WC8Tu0yDW1j12JooyM').then(()=>{if((v.r==='home'||(v.r==='courses'&&CTAB==='off'))&&!closeModal)render();else nav()}).catch(()=>{});
+
+/* ================= Visite guidée du premier lancement ================= */
+(()=>{
+const TK='revise-visite';
+let memo=false;
+const seen=()=>memo||store.get(TK)!==null;
+const mark=()=>{memo=true;store.set(TK,String(now()))};
+/* i = icône (ou mascotte), t = titre, x = texte, l = liste [icône, texte], w = où le trouver */
+const STEPS=[
+ {mas:1,t:'Bienvenue sur DISCERE',x:'Ton espace pour comprendre, mémoriser et ne plus oublier. La visite dure une minute et tu peux la quitter quand tu veux.',
+  l:[['book-open','<b>Cours</b> : tes textes et tes PDF'],['graduation-cap','<b>Réviser</b> : cartes, quiz et examens'],['calendar','<b>Planning</b> : tes sessions de révision'],['settings','<b>Profil</b> : réglages, IA et sauvegarde']],
+  w:['info','Menu en bas sur téléphone, sur le côté sur ordinateur']},
+ {i:'book-open',t:'Commence par tes cours',x:'Colle ton texte ou importe un fichier PDF, TXT ou Markdown : tout reste rangé au même endroit.',
+  l:['Surligne un passage, annote-le ou transforme-le en carte','Écoute ton cours à voix haute','Retrouve n’importe quoi avec la recherche (Ctrl + K sur ordinateur)'],w:['book-open','Onglet Cours']},
+ {i:'layers',t:'Des cartes qui reviennent au bon moment',x:'Crée un paquet, ajoute des cartes question / réponse, puis révise-les.',
+  l:['Après chaque carte, note-toi : À revoir, Difficile, Bien ou Facile','Plus tu réussis, plus la carte revient tard : c’est la répétition espacée','Tu peux importer un fichier CSV ou Anki','Sur ordinateur : Espace retourne la carte, 1 à 4 la notent'],w:['graduation-cap','Onglet Réviser']},
+ {i:'list-checks',t:'Teste-toi pour de vrai',x:'Pour vérifier ce que tu as vraiment retenu, sans te mentir.',
+  l:['Quiz à choix multiples pour t’entraîner sans toucher à tes révisions','Mode examen : réponds, rends ta copie, puis refais uniquement tes erreurs','Cartes mentales et exercices à compléter pour varier'],w:['graduation-cap','Réviser > Quiz et examens']},
+ {i:'sparkles',t:'Un coup de pouce de l’IA',x:'Facultatif : DISCERE fonctionne très bien sans.',
+  l:['Résumés, cartes, quiz et examens créés à partir de tes cours','Un tuteur qui t’explique une notion pas à pas','Il faut ta propre clé gratuite Gemini ou Groq, qui n’est ni exportée ni synchronisée','Seul le texte nécessaire est envoyé à Google ou à Groq'],w:['settings','Profil > IA']},
+ {i:'calendar',t:'Garde le cap',x:'Pour réviser régulièrement plutôt qu’en panique la veille.',
+  l:['Planning : programme tes sessions dans le calendrier','Accueil : objectif du jour et série de jours','Statistiques : points faibles, lacunes et compte à rebours avant un examen','Mode Focus : une interface épurée avec minuteur'],w:['calendar','Onglets Planning et Statistiques']},
+ {i:'save',t:'Tes données restent chez toi',x:'Tout est enregistré dans le navigateur de cet appareil, et l’appli marche hors ligne.',
+  l:['Exporte une sauvegarde de temps en temps : Profil > Données','Synchronise téléphone et ordinateur avec un code à usage unique','Installe DISCERE depuis le menu de ton navigateur pour l’avoir comme une appli','Un doute ? L’Aide (?) répond à tout, et tu peux y revoir cette visite'],w:['save','Profil > Données'],end:1}
+];
+const N=STEPS.length;
+function tour(){
+  let i=0,onk=null;
+  const p=modal('<div class="tour" id="tour"></div>',(ov,close)=>{
+    ov.addEventListener('click',e=>{if(e.target===ov)e.stopImmediatePropagation()},true); /* un clic à côté ne ferme pas la visite */
+    const box=ov.querySelector('#tour');
+    const draw=again=>{
+      const s=STEPS[i],last=i===N-1;
+      box.innerHTML=`<div class="tp"><span class="mut">Étape ${i+1} sur ${N}</span>${last?'<span></span>':'<button type="button" class="b n sm" data-tt="skip">Passer</button>'}</div>
+      <div class="tart">${s.mas?MAS_IMG('idle'):`<span class="tico">${ic(s.i)}</span>`}</div>
+      <h2 id="mdt" tabindex="-1">${s.t}</h2><p>${s.x}</p>
+      <ul class="tl">${s.l.map(a=>{const[n,tx]=Array.isArray(a)?a:['circle-check',a];return`<li>${ic(n)}<span>${tx}</span></li>`}).join('')}</ul>
+      <span class="tn">${ic(s.w[0])}<span>${s.w[1]}</span></span>
+      <div class="tdots" aria-hidden="true">${STEPS.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>
+      ${last?`<div class="actions end"><button type="button" class="b g" data-tt="prev">${ic('arrow-left')}<span>Précédent</span></button><button type="button" class="b" data-tt="add" autofocus>${ic('plus')}<span>Ajouter mon premier cours</span></button><button type="button" class="b g" data-tt="end">Explorer l’appli</button></div>`
+      :`<div class="actions">${i?`<button type="button" class="b g" data-tt="prev">${ic('arrow-left')}<span>Précédent</span></button>`:'<span></span>'}<button type="button" class="b" data-tt="next" autofocus><span>${i?'Suivant':'C’est parti'}</span>${ic('arrow-right')}</button></div>`}`;
+      if(again){const h=box.querySelector('h2');h&&h.focus({preventScroll:true});box.closest('.modal').scrollTop=0}
+    };
+    box.addEventListener('click',e=>{
+      const b=e.target.closest('[data-tt]');if(!b)return;const k=b.dataset.tt;
+      if(k==='next'&&i<N-1){i++;draw(true)}
+      else if(k==='prev'&&i>0){i--;draw(true)}
+      else if(k==='skip'||k==='end')close(true);
+      else if(k==='add'){close(true);setTimeout(()=>newCourse(),0)}
+    });
+    onk=e=>{if(e.key==='ArrowRight'&&i<N-1){i++;draw(true)}else if(e.key==='ArrowLeft'&&i>0){i--;draw(true)}};
+    addEventListener('keydown',onk,true);
+    draw(false);
+  });
+  return p.then(()=>{removeEventListener('keydown',onk,true);mark()});
+}
+window.discereTour=tour;
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-tour]');if(t){e.preventDefault();tour()}});
+/* Lancement automatique : seulement si c’est vraiment la première fois (jamais vue, aucune donnée, rien d’ouvert) */
+setTimeout(()=>{if(!seen()&&!S.courses.length&&!S.decks.length&&!LOCKED&&!BROKEN&&!closeModal&&!(F&&F.on))tour()},600);
+})();
 </script>
 <script>
 /* Plein écran : uniquement si l'option est activée dans Réglages. Les navigateurs l'interdisent sans geste : on le demande au premier clic ou à la première touche. */
