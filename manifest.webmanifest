@@ -4,7 +4,7 @@
   "description": "Révise maintenant, retiens toujours.",
   "lang": "fr",
   "id": "./",
-  "start_url": "./",
+  "start_url": "./revise.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffd21f",

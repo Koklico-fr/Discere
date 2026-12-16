@@ -6,7 +6,7 @@
 const V = 'discere-v8';
 const CDN = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 /* Fichiers essentiels : chacun est mis en cache séparément, un fichier absent n'empêche plus l'installation. */
-const CORE = ['./', './revise.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.ico', './favicon-32.png', './favicon-48.png'];
+const CORE = ['./revise.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.ico', './favicon-32.png', './favicon-48.png'];
 
 self.addEventListener('install', e => e.waitUntil(
   caches.open(V).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {}))))
