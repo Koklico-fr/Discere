@@ -2,7 +2,7 @@
 
 Appli de révision gratuite et open source : importe tes cours, génère des flashcards et révise avec la répétition espacée. Elle fonctionne hors-ligne, sans compte.
 
-**👉 Essayer : https://koklico-fr.github.io/Discere/revise.html**
+**👉 Essayer : https://kray-fr.github.io/Discere/**
 
 ## Fonctionnalités
 - Flashcards et répétition espacée
