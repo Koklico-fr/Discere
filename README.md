@@ -15,8 +15,9 @@ Appli de révision gratuite et open source : importe tes cours, génère des fla
 Ouvre le lien ci-dessus, puis « Ajouter à l'écran d'accueil » (téléphone) ou « Installer » (Chrome, ordinateur).
 
 ![Accueil](screenshots/Accueil.png)
-![Focus](screenshots/Focus.png)
 ![Profil](screenshots/Profil.png)
+![Focus](screenshots/Focus.png)
+
 
 ## Licence
 MIT
