@@ -3933,22 +3933,22 @@ if(KMIGRATED&&!store.get(KKEY))store.set(KKEY,JSON.stringify({m:'appareil',ks:KE
 
 /* ================= Page « À propos » (mentions légales, confidentialité, crédits) ================= */
 (()=>{
-  const REPO='https://github.com/Koklico-fr/Discere';
+  const REPO='https://github.com/Kray-fr/Discere';
   const a=(u,t)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`;
   const ul=l=>`<ul style="padding-left:1.2em;margin:8px 0 0;display:grid;gap:6px">${l.map(x=>`<li>${x}</li>`).join('')}</ul>`;
   VIEWS.about=()=>`<div class="toolbar">${btn('Aide','go','arrow-left','n','data-r="faq"')}</div><h1>À propos</h1>
   <div class="card"><h2 style="margin-top:0">DISCERE</h2>
-    <p>Révise maintenant, retiens toujours. DISCERE est une application de révision gratuite et open source, créée en France par Koklico. C’est un projet personnel, sans but commercial.</p>
+    <p>Révise maintenant, retiens toujours. DISCERE est une application de révision gratuite et open source, créée en France par Kray-fr. C’est un projet personnel, sans but commercial.</p>
     <p class="mut">Le code source est public. Les conditions de réutilisation sont dans le fichier LICENSE du dépôt. L’application est fournie telle quelle, sans garantie : pense à exporter tes données de temps en temps.</p>
     <p><a class="b" href="${REPO}" target="_blank" rel="noopener noreferrer">Code source sur GitHub</a></p></div>
   <div class="card"><h2 style="margin-top:0">Mentions légales</h2>
-    ${ul(['<b>Éditeur :</b> Koklico, particulier, à titre non professionnel (identité communiquée à l’hébergeur).','<b>Hébergeur :</b> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (GitHub Pages).','<b>Contact :</b> ouvre une « issue » sur le dépôt GitHub pour toute question ou signalement.'])}</div>
+    ${ul(['<b>Éditeur :</b> Kray-fr, particulier, à titre non professionnel (identité communiquée à l’hébergeur).','<b>Hébergeur :</b> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (GitHub Pages).','<b>Contact :</b> ouvre une « issue » sur le dépôt GitHub pour toute question ou signalement.'])}</div>
   <div class="card"><h2 style="margin-top:0">Confidentialité</h2>
     <p>DISCERE n’a ni compte ni serveur : tes cours, cartes et statistiques restent sur ton appareil, dans le stockage du navigateur. Rien n’est envoyé à l’éditeur et aucun cookie de suivi n’est utilisé.</p>
     <p class="mut" style="margin-bottom:0">Certains services tiers reçoivent ton adresse IP, comme pour n’importe quel site :</p>
     ${ul(['GitHub (hébergement de l’application et des cours officiels).','jsDelivr et Google Fonts (bibliothèques et polices).','PeerJS, uniquement si tu actives la synchronisation entre appareils (les données sont chiffrées).','Le fournisseur d’IA que tu choisis (Gemini, Groq, Claude, OpenAI…), uniquement si tu utilises l’IA avec ta propre clé : le texte envoyé part chez lui. Avec une IA locale (Ollama), rien ne quitte ton appareil. Tes clés restent sur ton appareil.'])}</div>
   <div class="card"><h2 style="margin-top:0">Crédits</h2>
-    <p style="margin-top:0">Imaginé et dirigé par Koklico, développé avec l’aide de Claude, l’assistant d’Anthropic (vibe coding).</p>
+    <p style="margin-top:0">Imaginé et dirigé par Kray-fr, développé avec l’aide de Claude, l’assistant d’Anthropic (vibe coding).</p>
     <p class="mut">DISCERE s’appuie aussi sur des logiciels libres :</p>
     ${ul(['KaTeX (licence MIT) pour les formules','Lucide (licence ISC) pour les icônes','pdf.js, de Mozilla (licence Apache 2.0), pour lire les PDF','PeerJS (licence MIT) pour la synchronisation'])}</div>`;
   const faq0=VIEWS.faq;
