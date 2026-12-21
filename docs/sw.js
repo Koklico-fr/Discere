@@ -4,7 +4,7 @@
    - Les appels IA, la synchronisation et tout le reste ne passent jamais par le cache.
    - Rappels de révision : lecture d'un petit état enregistré par la page (cache « discere-meta »). */
 /* À chaque publication : change ce numéro (v7 → v8…), c’est lui qui déclenche la bannière de mise à jour. */
-const V = 'discere-v19';
+const V = 'discere-v1.8';
 const META = 'discere-meta';
 /* Fichiers essentiels : chacun est mis en cache séparément, un fichier absent n'empêche plus l'installation. */
 const LIBS = ['lib/peerjs.min.js', 'lib/pdf.min.js', 'lib/pdf.worker.min.js', 'lib/lucide.min.js', 'lib/katex/katex.min.js', 'lib/katex/auto-render.min.js', 'lib/katex/katex.min.css'];
